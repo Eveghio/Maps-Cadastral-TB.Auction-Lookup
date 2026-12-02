@@ -38,6 +38,11 @@ input.addEventListener("keydown", (e) => {
 document.getElementById("contoursList").addEventListener("click", () => {
   chrome.runtime.sendMessage({ type: "contours-open-list", text: input.value }, () => window.close());
 });
+// ამონაწერების მასობრივი წაკითხვა ახალ ტაბში; ველის კოდები გადაეცემა ბმულით
+document.getElementById("extractBulk").addEventListener("click", () => {
+  const codes = [...new Set(input.value.match(/\d+(?:\.\d+){2,9}[ა-ჰ]?/g) || [])];
+  chrome.tabs.create({ url: chrome.runtime.getURL("extract_bulk.html") + (codes.length ? "#codes=" + encodeURIComponent(codes.join(",")) : "") }).then(() => window.close());
+});
 document.getElementById("historyLink").addEventListener("click", (e) => {
   e.preventDefault();
   openHistoryPage().then(() => window.close());

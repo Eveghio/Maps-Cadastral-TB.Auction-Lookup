@@ -3,3 +3,4 @@ tests/out/
 tests/fixtures/
 node_modules/
 __pycache__/
+tests/fixtures_extracts/
